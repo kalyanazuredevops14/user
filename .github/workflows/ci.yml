@@ -1,4 +1,4 @@
-name: User CI Pipeline1
+name: User CI Pipeline
 run-name: User CI Pipeline
 on: [push, workflow_dispatch]
 
