@@ -8,22 +8,27 @@ jobs:
     steps:
       - run: echo "pylint  *.py"
 
-  build:
-    needs: lint
-    runs-on: self-hosted
-    steps:
-      - uses: actions/checkout@v7
-      - run: make docker-build
+  # build:
+  #   needs: lint
+  #   runs-on: self-hosted
+  #   steps:
+  #     - uses: actions/checkout@v7
+  #     - run: make docker-build
 
-  test:
-    needs: build
-    runs-on: self-hosted
-    steps:
-      - run: echo "🎉 The job was automatically triggered by a ${{ github.event_name }} event."
+  # test:
+  #   needs: build
+  #   runs-on: self-hosted
+  #   steps:
+  #     - run: echo "🎉 The job was automatically triggered by a ${{ github.event_name }} event."
 
-  publish:
-    needs: test
-    runs-on: self-hosted
-    steps:
-      - uses: actions/checkout@v7
-      - run: make docker-push
+  # publish:
+  #   needs: test
+  #   runs-on: self-hosted
+  #   steps:
+  #     - uses: actions/checkout@v7
+  #     - run: make docker-push
+  ci:
+    #needs: [integration-test, sast, test]
+    uses: kalyanazuredevops14/github-actions/.github/workflows/ci.yml@main
+    with:
+      component_name: user
