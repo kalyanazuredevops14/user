@@ -1,5 +1,5 @@
-name: Payment CI Pipeline1
-run-name: Payment CI Pipeline
+name: User CI Pipeline1
+run-name: User CI Pipeline
 on: [push, workflow_dispatch]
 
 jobs:
